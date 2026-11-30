@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GI Endoscopy Annotation Study</title>
+<link rel="icon" href="data:,">
+<style>
+:root{--bg:#0f1416;--panel:#172022;--panel2:#1d2a2d;--line:#2b3a3e;--tx:#e8eeed;--mu:#9aaba9;--ac:#4fb39c;--ac2:#2f8f7a;--warn:#ffb86b;--err:#ff8a7a;--box:#34e89e;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+[hidden]{display:none!important}
+button,input,select,textarea{font:inherit;color:inherit}
+input,select,textarea{width:100%;padding:8px 10px;background:var(--panel2);border:1px solid var(--line);border-radius:8px}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:0;border-color:transparent}
+label{display:block;margin:12px 0 4px;color:var(--mu);font-size:13px}
+button{cursor:pointer;border:0;border-radius:8px;padding:9px 14px;font-weight:600;background:var(--ac);color:#04221b}
+button:hover{background:#5fc7ae}
+button.sec{background:var(--panel2);color:var(--tx);border:1px solid var(--line)}
+button.sec:hover{background:#243438}
+button.link{background:none;color:var(--mu);padding:4px 6px;font-weight:500}
+button:disabled{opacity:.45;cursor:not-allowed}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px}
+.muted{color:var(--mu)}
+.err{color:var(--err);min-height:1.4em;margin:8px 0 0}
+.row{display:flex;gap:10px}.row>*{flex:1}
+/* login */
+#login{max-width:440px;margin:8vh auto;padding:0 16px}
+#login h1{font-size:22px;margin:0 0 4px}
+#login .note{font-size:13px;margin-top:14px;padding:10px 12px;background:var(--panel2);border-radius:8px}
+/* app */
+header{display:flex;align-items:center;gap:16px;padding:10px 20px;border-bottom:1px solid var(--line);background:var(--panel);position:sticky;top:0;z-index:5}
+header .who{font-weight:600}
+header .grow{flex:1}
+.progress{height:6px;background:var(--panel2);border-radius:3px;overflow:hidden;min-width:120px;flex:1;max-width:340px}
+.progress>i{display:block;height:100%;background:var(--ac);width:0;transition:width .25s}
+main{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:20px;padding:20px;max-width:1360px;margin:0 auto}
+@media(max-width:860px){main{grid-template-columns:1fr;padding:12px}header{flex-wrap:wrap;gap:8px 12px;padding:10px 12px}header .grow{display:none}.progress{order:9;flex-basis:100%;max-width:none}}
+.viewer{display:flex;flex-direction:column;gap:10px}
+#stage{position:relative;line-height:0;align-self:flex-start;touch-action:none;user-select:none;border-radius:8px;overflow:hidden;background:#000}
+#img{max-width:100%;max-height:76vh;display:block;cursor:crosshair;-webkit-user-drag:none}
+#cv{position:absolute;inset:0;pointer-events:none}
+.boxes{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 10px}
+.chip b{color:var(--box)}
+.chip button{padding:2px 8px;border-radius:999px;background:transparent;color:var(--mu);font-weight:700}
+.chip button:hover{color:var(--err);background:transparent}
+.form h2{font-size:15px;margin:0;display:flex;justify-content:space-between;align-items:baseline}
+.check{display:flex;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;background:var(--panel2);border-radius:8px;cursor:pointer;color:var(--tx);font-size:14px}
+.check input{width:auto;margin:0}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg label{flex:1;margin:0;text-align:center;padding:7px 4px;cursor:pointer;color:var(--tx);font-size:13px;background:var(--panel2);border-right:1px solid var(--line)}
+.seg label:last-child{border-right:0}
+.seg input{display:none}
+.seg input:checked+span{color:#04221b}
+.seg label:has(input:checked){background:var(--ac);color:#04221b;font-weight:600}
+.seg.disabled{opacity:.4;pointer-events:none}
+input[type=range]{padding:0;accent-color:var(--ac)}
+.nav{display:flex;gap:10px;margin-top:18px}.nav button{flex:1}
+.status{font-size:13px;margin-top:6px}
+.saved{color:var(--ac)}
+.kbd{font:12px ui-monospace,monospace;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 5px}
+#done{max-width:520px;margin:10vh auto;text-align:center}
+dialog{background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:12px;max-width:560px;padding:22px}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog li{margin:6px 0}
+</style>
+</head>
+<body>
+
+<!-- ============ 1. Doctor details first ============ -->
+<section id="login">
+  <div class="card">
+    <h1>GI Endoscopy Annotation Study</h1>
+    <p class="muted" style="margin:0">Please enter your details to begin.</p>
+    <label for="nm">Full name *</label>
+    <input id="nm" autocomplete="name" placeholder="Dr. ...">
+    <div class="row">
+      <div><label for="dg">Designation</label>
+        <select id="dg"><option value="">Select</option><option>Gastroenterologist</option><option>Endoscopist</option>
+          <option>Medicine specialist</option><option>Surgeon</option><option>Resident / trainee</option><option>Other</option></select></div>
+      <div><label for="ex">Experience (years)</label><input id="ex" type="number" min="0" max="60" placeholder="e.g. 5"></div>
+    </div>
+    <label for="set">Assigned image set *</label>
+    <select id="set"></select>
+    <button id="start" style="width:100%;margin-top:18px">Start annotation</button>
+    <p class="err" id="lerr"></p>
+    <div class="note muted">Your work is saved automatically in this browser. Use the same browser and the same name to continue later.
+      Images are from the public Kvasir-VQA-x1 dataset and contain no patient identifiers.</div>
+  </div>
+</section>
+
+<!-- ============ 2. Annotation ============ -->
+<section id="app" hidden>
+  <header>
+    <span class="who" id="who"></span>
+    <span class="muted" id="prog"></span>
+    <div class="progress"><i id="bar"></i></div>
+    <span class="grow"></span>
+    <button class="link" id="help">Guidelines</button>
+    <button class="sec" id="export">Download my annotations</button>
+    <button class="link" id="logout">Switch user</button>
+  </header>
+  <main>
+    <div class="viewer">
+      <div id="stage"><img id="img" alt="Endoscopy image" draggable="false"><canvas id="cv"></canvas></div>
+      <div class="muted" style="font-size:13px">Drag on the image to draw a box. The <b style="color:var(--box)">first box</b> is the main abnormality; add more for other lesions.
+        <span class="kbd">Ctrl+Z</span> removes the last box.</div>
+      <div class="boxes" id="boxes"></div>
+    </div>
+
+    <div class="form card">
+      <h2><span id="case"></span><span class="muted" id="timer" style="font-weight:400;font-size:13px"></span></h2>
+
+      <label class="check"><input type="checkbox" id="none"> No abnormality in this image</label>
+
+      <div id="lesion-fields">
+        <label for="lt">Main finding type</label>
+        <select id="lt">
+          <option value="">Select</option>
+          <option value="polyp">Polyp</option>
+          <option value="esophagitis">Esophagitis</option>
+          <option value="ulcerative colitis">Ulcerative colitis</option>
+          <option value="barretts">Barrett's esophagus</option>
+          <option value="hemorrhoid">Hemorrhoid</option>
+          <option value="bleeding">Bleeding</option>
+          <option value="ulcer/erosion">Ulcer / erosion</option>
+          <option value="other lesion">Other lesion</option>
+        </select>
+        <label>Severity</label>
+        <div class="seg" id="sev">
+          <label><input type="radio" name="sev" value="mild"><span>Mild</span></label>
+          <label><input type="radio" name="sev" value="moderate"><span>Moderate</span></label>
+          <label><input type="radio" name="sev" value="severe"><span>Severe</span></label>
+        </div>
+      </div>
+
+      <label>Image quality</label>
+      <div class="seg" id="iq">
+        <label><input type="radio" name="iq" value="good"><span>Good</span></label>
+        <label><input type="radio" name="iq" value="acceptable"><span>Acceptable</span></label>
+        <label><input type="radio" name="iq" value="poor"><span>Poor</span></label>
+      </div>
+
+      <label for="conf">Your confidence: <b id="confv">80</b>%</label>
+      <input id="conf" type="range" min="0" max="100" step="5" value="80">
+
+      <label for="q">A question you would ask about this image *</label>
+      <textarea id="q" rows="2" placeholder="e.g. Is there a polyp, and where is it located?"></textarea>
+      <label for="a">Your reference answer (short, clinical) *</label>
+      <textarea id="a" rows="2" placeholder="e.g. Single sessile polyp in the lower left of the image, about 5 mm."></textarea>
+      <label for="cm">Comments (optional)</label>
+      <input id="cm" placeholder="Anything unusual about this image">
+
+      <div class="nav">
+        <button class="sec" id="prev">&larr; Back</button>
+        <button id="next">Save and next &rarr;</button>
+      </div>
+      <p class="err" id="msg"></p>
+      <p class="status muted" id="st"></p>
+    </div>
+  </main>
+</section>
+
+<!-- ============ 3. Finished ============ -->
+<section id="done" hidden>
+  <div class="card">
+    <h1 style="font-size:22px;margin-top:0">All images annotated. Thank you!</h1>
+    <p class="muted" id="donetxt"></p>
+    <button id="export2" style="width:100%">Download my annotations</button>
+    <p class="muted" style="font-size:13px">Please send the downloaded <b>.jsonl</b> file to the research team.</p>
+    <button class="sec" id="review" style="width:100%;margin-top:6px">Review my answers</button>
+  </div>
+</section>
+
+<dialog id="guide">
+  <h2 style="margin-top:0;font-size:18px">Annotation guidelines</h2>
+  <ol>
+    <li>Draw a <b>tight box</b> around the <b>main abnormality</b> &mdash; the finding you would mention first in a report. Draw extra boxes for other lesions.</li>
+    <li>Several polyps: box the largest one first.</li>
+    <li>Diffuse findings (e.g. colitis, esophagitis): box the most affected area.</li>
+    <li>Instruments, text overlays and the green/black box in the corner are <b>not</b> abnormalities.</li>
+    <li>If nothing is abnormal, tick <b>No abnormality</b>.</li>
+    <li>Write a question and answer as you would in clinical practice. Keep the answer short.</li>
+    <li>Rate image quality and your confidence honestly. Low confidence is useful data.</li>
+    <li>Work on your own and do not discuss images with other annotators.</li>
+  </ol>
+  <button id="gclose" style="width:100%">OK</button>
+</dialog>
+
+<script src="annotation_study/cases.js"></script>
+<script>
+// Optional: paste a Google Apps Script web-app URL here to also send every saved annotation to a
+// Google Sheet (see README). Leave empty to keep data only in the browser + downloaded file.
+const SUBMIT_URL = "";
+const APP_VERSION = "2.0";
+
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+let profile = null, list = [], i = 0, store = {}, boxes = [], drag = null, caseStart = 0, tick = null;
+
+// ---------- storage
+const slug = s => s.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+const key = () => `gi_ann_v2_${profile.set}_${slug(profile.name)}`;
+function persist(){ try{ localStorage.setItem(key(), JSON.stringify(store)); localStorage.setItem("gi_ann_v2_last", JSON.stringify(profile)); }catch(e){ $("msg").textContent = "Could not save in this browser (storage full or blocked). Download your annotations now."; } }
+function restore(){ try{ store = JSON.parse(localStorage.getItem(key()) || "{}"); }catch(e){ store = {}; } }
+
+// ---------- login
+if (typeof CASES === "undefined") {
+  $("lerr").textContent = "annotation_study/cases.js was not found. Run prepare_annotation_set.py first.";
+  $("start").disabled = true;
+} else {
+  Object.keys(CASES).forEach(s => $("set").add(new Option(`Set ${s} (${CASES[s].length} images)`, s)));
+  const urlSet = params.get("set");
+  if (urlSet && CASES[urlSet]) { $("set").value = urlSet; $("set").disabled = true; }
+  try {
+    const last = JSON.parse(localStorage.getItem("gi_ann_v2_last") || "null");
+    if (last && (!urlSet || last.set === urlSet)) {
+      $("nm").value = last.name || ""; $("dg").value = last.designation || ""; $("ex").value = last.experience ?? "";
+      if (!urlSet && CASES[last.set]) $("set").value = last.set;
+    }
+  } catch (e) {}
+}
+
+$("start").onclick = () => {
+  const name = $("nm").value.trim().replace(/\s+/g, " ");
+  if (name.length < 3) { $("lerr").textContent = "Please enter your full name."; return; }
+  const ex = $("ex").value === "" ? null : Number($("ex").value);
+  profile = { name, designation: $("dg").value, experience: ex, set: $("set").value };
+  list = CASES[profile.set];
+  restore(); persist();
+  $("login").hidden = true; $("app").hidden = false;
+  $("who").textContent = profile.name;
+  const first = list.findIndex(c => !store[c.case_id]);
+  if (first === -1) finish(); else { i = first; show(); }
+  if (!Object.keys(store).length) $("guide").showModal();
+};
+$("nm").addEventListener("keydown", e => { if (e.key === "Enter") $("start").click(); });
+$("logout").onclick = () => { if (confirm("Switch user? Your saved work stays in this browser.")) location.reload(); };
+
+// ---------- one case
+function radio(name, v){ document.querySelectorAll(`input[name=${name}]`).forEach(r => r.checked = r.value === v); }
+function radioVal(name){ const r = document.querySelector(`input[name=${name}]:checked`); return r ? r.value : ""; }
+
+function show(){
+  const c = list[i], s = store[c.case_id] || {};
+  $("app").hidden = false; $("done").hidden = true;
+  $("img").src = `annotation_study/${c.file}`;
+  $("case").textContent = `Image ${i + 1} of ${list.length}`;
+  boxes = (s.boxes || (s.box ? [s.box] : [])).map(b => b.slice());
+  $("none").checked = !!s.no_lesion;
+  $("lt").value = s.no_lesion ? "" : (s.lesion_type || "");
+  radio("sev", s.no_lesion ? "" : (s.severity || ""));
+  radio("iq", s.image_quality || "");
+  $("conf").value = s.confidence ?? 80; $("confv").textContent = $("conf").value;
+  $("q").value = s.question || ""; $("a").value = s.answer || ""; $("cm").value = s.comment || "";
+  $("msg").textContent = "";
+  $("st").innerHTML = s.saved_at ? `<span class="saved">Saved</span> ${new Date(s.saved_at).toLocaleString()}` : "Not saved yet";
+  $("prev").disabled = i === 0;
+  toggleLesion(); renderBoxes(); progress();
+  caseStart = Date.now() - 1000 * (s.seconds_spent || 0);
+  clearInterval(tick); tick = setInterval(() => { const t = Math.round((Date.now() - caseStart) / 1000); $("timer").textContent = `${Math.floor(t / 60)}:${String(t % 60).padStart(2, "0")}`; }, 1000);
+  window.scrollTo({ top: 0 });
+}
+function progress(){
+  const n = list.filter(c => store[c.case_id]).length;
+  $("prog").textContent = `${n} / ${list.length} saved`;
+  $("bar").style.width = `${100 * n / list.length}%`;
+}
+function toggleLesion(){
+  const none = $("none").checked;
+  $("lt").disabled = none; $("sev").classList.toggle("disabled", none);
+  if (none) { $("lt").value = ""; radio("sev", ""); }
+}
+$("none").onchange = () => { if ($("none").checked && boxes.length) { boxes = []; renderBoxes(); } toggleLesion(); };
+$("conf").oninput = () => $("confv").textContent = $("conf").value;
+
+// ---------- boxes
+function draw(){
+  const im = $("img"), cv = $("cv");
+  cv.width = im.clientWidth; cv.height = im.clientHeight;
+  const g = cv.getContext("2d"); g.clearRect(0, 0, cv.width, cv.height);
+  const all = drag && drag.cur ? [...boxes, drag.cur] : boxes;
+  all.forEach((b, k) => {
+    const x = b[0] * cv.width, y = b[1] * cv.height, w = (b[2] - b[0]) * cv.width, h = (b[3] - b[1]) * cv.height;
+    g.lineWidth = k === 0 ? 3 : 2; g.strokeStyle = k === 0 ? "#34e89e" : "#ffd166";
+    g.setLineDash(drag && b === drag.cur ? [6, 4] : []);
+    g.strokeRect(x, y, w, h);
+    const tag = k === 0 ? "1 main" : String(k + 1);
+    g.font = "bold 13px system-ui"; const tw = g.measureText(tag).width + 8;
+    g.fillStyle = g.strokeStyle; g.fillRect(x, Math.max(0, y - 18), tw, 18);
+    g.fillStyle = "#04221b"; g.fillText(tag, x + 4, Math.max(13, y - 5));
+  });
+}
+function renderBoxes(){
+  const el = $("boxes"); el.innerHTML = "";
+  if (!boxes.length) { el.innerHTML = '<span class="muted">No box drawn.</span>'; }
+  boxes.forEach((b, k) => {
+    const c = document.createElement("span"); c.className = "chip";
+    c.innerHTML = `<b>${k === 0 ? "Box 1 (main)" : "Box " + (k + 1)}</b>`;
+    const x = document.createElement("button"); x.textContent = "×"; x.title = "Remove box";
+    x.onclick = () => { boxes.splice(k, 1); renderBoxes(); };
+    c.appendChild(x); el.appendChild(c);
+  });
+  draw();
+}
+const pt = e => { const r = $("img").getBoundingClientRect(); return [Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)), Math.min(1, Math.max(0, (e.clientY - r.top) / r.height))]; };
+$("img").addEventListener("pointerdown", e => { e.preventDefault(); drag = { start: pt(e), cur: null }; $("img").setPointerCapture(e.pointerId); });
+$("img").addEventListener("pointermove", e => {
+  if (!drag) return; const p = pt(e), s = drag.start;
+  drag.cur = [Math.min(s[0], p[0]), Math.min(s[1], p[1]), Math.max(s[0], p[0]), Math.max(s[1], p[1])]; draw();
+});
+$("img").addEventListener("pointerup", () => {
+  if (drag && drag.cur && drag.cur[2] - drag.cur[0] > 0.01 && drag.cur[3] - drag.cur[1] > 0.01) {
+    boxes.push(drag.cur.map(v => Math.round(v * 10000) / 10000));
+    if ($("none").checked) { $("none").checked = false; toggleLesion(); }
+  }
+  drag = null; renderBoxes();
+});
+$("img").onload = draw; $("img").onerror = () => { $("msg").textContent = "Image could not be loaded. Please tell the research team."; };
+window.addEventListener("resize", draw);
+document.addEventListener("keydown", e => {
+  if ($("app").hidden) return;
+  const typing = ["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName);
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && !typing && boxes.length) { e.preventDefault(); boxes.pop(); renderBoxes(); }
+});
+
+// ---------- save
+function save(){
+  const c = list[i], none = $("none").checked, im = $("img");
+  const err = [];
+  if (!none && !boxes.length) err.push("draw a box (or tick 'No abnormality')");
+  if (!none && !$("lt").value) err.push("choose the finding type");
+  if (!none && !radioVal("sev")) err.push("choose the severity");
+  if (!radioVal("iq")) err.push("rate image quality");
+  if (!$("q").value.trim() || !$("a").value.trim()) err.push("write a question and answer");
+  if (err.length) { $("msg").textContent = "Please " + err.join(", ") + "."; return false; }
+  const rec = {
+    case_id: c.case_id, file: c.file,
+    doctor_id: profile.set, doctor_name: profile.name, designation: profile.designation, experience_years: profile.experience,
+    no_lesion: none, lesion_type: none ? "normal" : $("lt").value, severity: none ? "none" : radioVal("sev"),
+    image_quality: radioVal("iq"), confidence: Number($("conf").value),
+    question: $("q").value.trim(), answer: $("a").value.trim(), comment: $("cm").value.trim(),
+    box: none ? null : boxes[0], boxes: none ? [] : boxes,
+    w: im.naturalWidth, h: im.naturalHeight,
+    seconds_spent: Math.round((Date.now() - caseStart) / 1000),
+    saved_at: new Date().toISOString(), app_version: APP_VERSION,
+  };
+  store[c.case_id] = rec; persist();
+  if (SUBMIT_URL) fetch(SUBMIT_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(rec) }).catch(() => {});
+  return true;
+}
+$("next").onclick = () => {
+  if (!save()) return;
+  const nxt = list.findIndex((c, k) => k > i && !store[c.case_id]);
+  const any = list.findIndex(c => !store[c.case_id]);
+  if (nxt !== -1) { i = nxt; show(); } else if (any !== -1) { i = any; show(); } else finish();
+};
+$("prev").onclick = () => { if (i > 0) { i--; show(); } };
+function finish(){
+  clearInterval(tick);
+  $("app").hidden = true; $("done").hidden = false;
+  const recs = Object.values(store), mins = Math.round(recs.reduce((t, r) => t + (r.seconds_spent || 0), 0) / 60);
+  $("donetxt").textContent = `${profile.name}: ${recs.length} images annotated in about ${mins} minutes.`;
+}
+$("review").onclick = () => { i = 0; show(); };
+
+// ---------- export
+function exportJsonl(){
+  const recs = list.map(c => store[c.case_id]).filter(Boolean).map(s => ({ ...s,
+    bbox: s.box && [Math.round(s.box[0] * s.w), Math.round(s.box[1] * s.h), Math.round(s.box[2] * s.w), Math.round(s.box[3] * s.h)] }));
+  if (!recs.length) { alert("Nothing saved yet."); return; }
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([recs.map(r => JSON.stringify(r)).join("\n") + "\n"], { type: "application/x-ndjson" }));
+  a.download = `annotations_${profile.set}_${slug(profile.name)}.jsonl`;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+$("export").onclick = exportJsonl; $("export2").onclick = exportJsonl;
+$("help").onclick = () => $("guide").showModal(); $("gclose").onclick = () => $("guide").close();
+window.addEventListener("beforeunload", e => { if (!$("app").hidden && boxes.length && !store[list[i]?.case_id]) { e.preventDefault(); e.returnValue = ""; } });
+</script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+Labels: Kvasir-VQA image classes | split: test | seed: 42 | images: 210 | doctors: ['A', 'B', 'C'] | double-read share: 0.4
+Near-duplicate repair: 11 normal images that showed the same scene as another selected image were replaced
+  (rule: same category and [colour-thumbnail MAD <= 0.07, or MAD <= 0.085 and 64-bit dHash distance <= 18] on the central crop,
+   plus a visual check of on-screen timestamps <= 5 s apart). Replacements: next scenes not yet represented, in the seeded order.
+  Details: near_duplicate_replacements.csv
+
+Images per category x sub-type:
+category                         esophagitis  instrument  normal  polyp  ulcerative_colitis  All
+subtype                                                                                         
+barretts                                  15           0       0      0                   0   15
+biopsy forceps                             0           3       0      0                   0    3
+biopsy forceps+finding                     0           3       0      0                   0    3
+biopsy forceps; metal clip                 0           2       0      0                   0    2
+biopsy forceps; tube                       0           2       0      0                   0    2
+biopsy forceps; tube+finding               0           3       0      0                   0    3
+esophagitis                               15           0       0      0                   0   15
+hemorrhoids                                0           0       0      0                   1    1
+instrument                                 0           3       0      0                   0    3
+metal clip                                 0           3       0      0                   0    3
+metal clip+finding                         0           3       0      0                   0    3
+metal clip; polyp snare+finding            0           1       0      0                   0    1
+metal clip; tube                           0           3       0      0                   0    3
+metal clip; tube+finding                   0           2       0      0                   0    2
+no-landmark                                0           0      42      0                   0   42
+polyp                                      0           0       0     42                   0   42
+polyp snare+finding                        0           3       0      0                   0    3
+polyp snare; tube                          0           3       0      0                   0    3
+polyp snare; tube+finding                  0           3       0      0                   0    3
+short-segment barretts                    12           0       0      0                   0   12
+tube                                       0           3       0      0                   0    3
+tube+finding                               0           2       0      0                   0    2
+ulcerative_colitis                         0           0       0      0                  41   41
+All                                       42          42      42     42                  42  210
+
+Images per category x procedure:
+procedure           colonoscopy  gastroscopy  unknown  All
+category                                                  
+esophagitis                   0           42        0   42
+instrument                   42            0        0   42
+normal                        0            0       42   42
+polyp                        42            0        0   42
+ulcerative_colitis           42            0        0   42
+All                         126           42       42  210
+
+Images per category x doctor (double reads count for both):
+doctor               A   B   C  All
+category                           
+esophagitis         20  20  19   59
+instrument          20  19  20   59
+normal              19  20  20   59
+polyp               20  20  19   59
+ulcerative_colitis  19  20  20   59
+All                 98  99  98  295
+
+Double-read pairs:
+readers
+A+B    29
+B+C    28
+A+C    28
+
+Share with instruments: 0.19 | box artifact: 0.33 | text overlay: 0.55 (box/text known for 199 images)
+Image sizes: {'small': 151, 'large': 59}
+
+Note: normal-class test images come from a limited number of procedures; several kept normal images are
+different views from the same procedure. Treat images as clustered when computing uncertainty.

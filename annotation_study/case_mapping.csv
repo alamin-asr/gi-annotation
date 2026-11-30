@@ -1,0 +1,211 @@
+case_id,img_id,orig_w,orig_h,category,subtype,kvasir_class,findings,procedure,instrument,box_artifact,text,readers
+C0000,cla820gmbs5iz071u8fnyfshw,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,B+C
+C0001,clb0lbwzedp34086u9h1m4jkz,768,576,instrument,biopsy forceps; tube,Instrument,,colonoscopy,True,False,True,C
+C0002,clb0lbwzhdp6s086ucu1cgwx5,1280,1024,instrument,polyp snare; tube+finding,Instrument,polyp,colonoscopy,True,False,True,A
+C0003,cl8k2u1ra1fuj0832fk8adhny,622,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,C
+C0004,clbnxtofhbm7a074c8ymd4p74,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,C
+C0005,cla820glns4pf071uaocdg34x,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,B
+C0006,clb0kvxwl92dw074yd5cy63kw,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,B
+C0007,clbnxtogibnnm074c3osx31j9,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,C
+C0009,cl8k2u1rr1gl30832apep1dr0,1220,1011,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A
+C0010,clbnxtof6blkq074c2rx2frda,720,576,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0011,cla820gl9s433071udkafa6fr,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,B+C
+C0012,clb0lbwzndpe0086u297a1zq0,768,576,instrument,tube,Instrument,,colonoscopy,True,False,True,B+C
+C0013,cl8k2u1qg1euj08322af7h2n5,611,530,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,A+B
+C0014,clbnxtox06uzu079o8ksla5q8,720,576,normal,no-landmark,Normal,,unknown,False,False,False,A
+C0015,clb0lbwzadoxs086uhlr66zlv,635,548,instrument,biopsy forceps+finding,Instrument,polyp,colonoscopy,True,True,True,A
+C0016,cl8k2u1rq1gkb08324gmm648m,622,530,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,A+B
+C0017,clbnxtofablu6074c0oh3fv4f,633,532,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0018,clb0kvxwn92gw074y94g3g0lk,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,A+B
+C0019,cl8k2u1pv1e4j08320fao8oka,622,531,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,B
+C0020,cla820gmhs5qj071u3snmf7ak,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,A+C
+C0021,cl8k2u1rp1ghv08322jnd3g88,622,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,B
+C0022,clb0lbx08dq7s086u5f3y8f3c,768,576,instrument,instrument,Instrument,,colonoscopy,False,False,True,A+C
+C0023,clb0lbwz6dots086u2z0sfssz,768,576,instrument,polyp snare+finding,Instrument,polyp,colonoscopy,True,True,False,B+C
+C0024,cla820gmcs5kf071uct5r5v2n,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,B
+C0025,cla820glys533071uh5p3gbon,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,C
+C0026,cl8k2u1rd1fzf0832bq5kfwv9,623,529,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,B
+C0027,cl8k2u1q01ebv08327ebv2khq,592,529,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,B+C
+C0028,clb0lbwz5dosw086ugyyadawg,613,523,instrument,biopsy forceps; tube+finding,Instrument,polyp,colonoscopy,True,False,False,C
+C0029,clbnxtonoarw9075559rf0kp3,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,B+C
+C0030,cl8k2u1q91ekb0832138447lf,592,421,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,A
+C0031,clbnxtoxt6wby079of2rx11n9,720,576,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0032,clbnxtowt6uj6079o0wah00t8,633,532,normal,no-landmark,Normal,,unknown,False,False,False,A
+C0033,clb0kvxwf9240074ygahn9npc,1280,1024,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,True,C
+C0034,clbnxtoeobkn6074c4tw51wtk,633,531,normal,no-landmark,Normal,,unknown,False,False,False,A
+C0035,clb0lbwz7dou8086u7y68e7ak,720,576,instrument,metal clip+finding,Instrument,polyp,colonoscopy,True,False,True,C
+C0036,cla820glms4ov071uase2f3kh,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A+B
+C0037,clb0kvxwm92fk074yh5vrcfyh,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,B
+C0038,clb0lbwzbdoys086udm576u3f,768,576,instrument,biopsy forceps+finding,Instrument,polyp,colonoscopy,True,False,True,A
+C0039,cl8k2u1q11ecn0832hsff9pki,564,527,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,B+C
+C0040,cla820gl6s3xf071uhz1s3rac,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,B+C
+C0041,cl8k2u1rc1fy30832atalgleg,617,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,A+C
+C0042,cl8k2u1pt1e1b0832cbbuemcc,601,528,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A
+C0043,cl8k2u1qp1f1308326g519rp3,1348,1070,polyp,polyp,Polyps,polyp,colonoscopy,False,False,False,B
+C0044,cla820gm3s59b071uezzp36cf,1920,1072,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,A
+C0045,cl8k2u1s51guz083251zies9c,401,415,polyp,polyp,Polyps,polyp,colonoscopy,False,False,False,A+C
+C0046,cl8k2u1qy1fg70832eiko394v,559,530,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,B+C
+C0047,cl8k2u1rh1g4z0832ho0q1xxb,465,525,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A+C
+C0048,cla820gmls5xz071u4jk39r9t,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,B+C
+C0049,clb0kvxw091h8074ycl7pc8cp,720,576,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,C
+C0050,clbnxtonfargp07559saj902v,720,576,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0051,clb0kvxwj929c074yhbmvg5fy,1920,1072,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,A+C
+C0052,clb0lbwz8dovg086u8osr53d5,720,576,instrument,biopsy forceps; tube+finding,Instrument,polyp,colonoscopy,True,False,True,A+C
+C0053,clbnxtonparwx0755dazreuqx,633,532,normal,no-landmark,Normal,,unknown,False,False,False,C
+C0054,cl8k2u1s21gqn08324ii64lnj,332,487,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A
+C0055,clb0kvxwp92j4074y73c2awy8,720,576,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,False,A
+C0056,cl8k2u1ra1ftz0832fbdp7p3s,595,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,C
+C0057,clb0lbwz7doug086u3av4f1xw,720,576,instrument,tube+finding,Instrument,polyp,colonoscopy,True,True,True,A
+C0058,clb0lbwzkdp9g086u7xclfg3j,720,576,instrument,polyp snare; tube,Instrument,,colonoscopy,True,False,True,C
+C0059,cla820glys53z071u0kdfg268,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A
+C0060,cla820glds49b071ug3s35hh0,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,B+C
+C0061,clb0lbwzedp3g086uhjyahfi9,1280,1024,instrument,biopsy forceps; metal clip,Instrument,,colonoscopy,True,False,False,B+C
+C0062,clb0kvxv5903o074y08vf0cvg,720,576,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,A+B
+C0063,clbnxtox36v82079ogsqo1p3o,720,576,normal,no-landmark,Normal,,unknown,False,False,False,A
+C0064,cl8k2u1ri1g6n08329ow02ckf,566,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,B
+C0065,clb0kvxwj92ag074yeh9u6r4w,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,A
+C0066,cla820glcs47n071uhm1ta3z8,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,A+B
+C0067,clbnxtonsas4l0755hhhx2qq3,633,531,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0068,cl8k2u1rg1g3b0832eilib6ip,502,529,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A+C
+C0069,clbnxtof8blpe074c5lnch2d0,720,576,normal,no-landmark,Normal,,unknown,False,False,False,C
+C0070,clb0kvxwo92i8074ydu20eb9z,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,B+C
+C0071,clb0lbwzkdpa4086uf2nh1h2t,720,576,instrument,polyp snare; tube,Instrument,,colonoscopy,True,True,True,A+B
+C0072,cl8k2u1pw1e5v083266q9ffow,626,546,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,A
+C0073,cl8k2u1pw1e5z0832fnx6fk8m,599,528,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,A+B
+C0074,clb0lbwzedp2w086u5jh4a47v,768,576,instrument,biopsy forceps,Instrument,,colonoscopy,True,True,False,C
+C0075,cl8k2u1s21gq3083256pu9z1v,437,529,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A+B
+C0076,cla820glbs46z071ue1ct0nh8,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,B
+C0078,clb0lbwzddp1k086uai6ke9bz,720,576,instrument,polyp snare; tube+finding,Instrument,polyp,colonoscopy,True,False,True,C
+C0079,cl8k2u1qe1er708327ktw8dys,626,547,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,B
+C0080,clb0kvxwo92i4074y4wsh5ive,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,False,B
+C0081,clb0kvxwh926k074y50bhfous,1280,1024,esophagitis,barretts,Esophagitis,barretts,gastroscopy,False,False,False,B+C
+C0082,clb0kvxwm92ew074yhil27cw5,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,C
+C0083,clb0kvxw591o4074ycdn23de7,1920,1072,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,True,C
+C0084,clb0kvxvp912c074yayjq5b8a,1920,1072,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,True,True,A
+C0085,clbnxtox56vdu079o3daq4ygq,633,532,normal,no-landmark,Normal,,unknown,False,False,False,C
+C0086,cla820gmxs6en071uev1o2fzc,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,B
+C0088,clb0lbwzldpbg086uc3v9huoc,1280,1024,instrument,biopsy forceps+finding,Instrument,ulcerative_colitis,colonoscopy,True,False,False,B+C
+C0089,clbnxtonsas2x07553hfuhk0k,633,532,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0090,cla820glas457071u9vwefrjk,1920,1072,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A+C
+C0091,cla820gmds5m3071ud5wma2c6,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,A
+C0092,cl8k2u1ra1fuf08328y8n0y8y,563,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A
+C0094,clb0lbwzsdpjo086uhpor121w,1280,1024,instrument,metal clip; tube,Instrument,,colonoscopy,True,False,False,B
+C0095,clb0lbwzadoyk086ucwll82o6,768,576,instrument,polyp snare+finding,Instrument,polyp,colonoscopy,True,False,True,B
+C0096,clb0lbwzldpas086u7wmu2i4r,720,576,instrument,polyp snare+finding,Instrument,polyp,colonoscopy,True,True,True,B
+C0097,cla820glgs4fv071uf4ux93ks,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,A+C
+C0098,clb0lbwyrdofw086u8ij845kq,618,530,instrument,tube+finding,Instrument,polyp,colonoscopy,True,False,True,A+C
+C0100,cla820glbs477071u6xqddb6d,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,A
+C0101,cl8k2u1qk1ezj08327ys77tv5,720,576,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A+B
+C0102,cl8k2u1pr1dzj0832a0plcwg6,622,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,A+C
+C0104,clb0kvxwn92hc074y0g1i2dzr,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,A
+C0105,clb0kvxvb90f0074y9hbvalid,1920,1072,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,True,True,B+C
+C0106,clb0kvxwq92l0074ybfzza3i7,1920,1072,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,A+C
+C0107,cl8k2u1ra1ftj0832buwyhmyc,570,531,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,B
+C0108,clbnxtoggbnje074c9za46u5b,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,A
+C0109,clb0kvxwp92jg074yetpddo0y,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,False,A
+C0110,clbnxtonyasgd07557e3t6xmp,633,532,normal,no-landmark,Normal,,unknown,False,False,False,B+C
+C0111,clb0kvxwn92fw074yg1ou05ok,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,B
+C0113,clb0lbwzgdp54086u7ctzfwjd,1280,1024,instrument,polyp snare; tube,Instrument,,colonoscopy,True,False,True,C
+C0114,cla820gn4s6jz071u5b6p4276,720,576,ulcerative_colitis,hemorrhoids,Ulcerative Colitis,hemorrhoids,colonoscopy,False,False,True,A
+C0116,clb0lbwzsdpj8086udmdy919l,768,576,instrument,metal clip; tube,Instrument,,colonoscopy,True,False,True,B+C
+C0117,clbnxtonoarwd0755fg43d1b2,628,531,normal,no-landmark,Normal,,unknown,False,False,False,C
+C0118,clbnxtoncarbp07554f82d7ij,633,531,normal,no-landmark,Normal,,unknown,False,False,False,A+B
+C0119,clb0lbwz6dot8086u4alvdmla,623,532,instrument,metal clip; polyp snare+finding,Instrument,polyp,colonoscopy,True,False,True,B
+C0120,clbnxtofebm1m074ccdfo0pig,633,532,normal,no-landmark,Normal,,unknown,False,False,False,A+B
+C0121,clb0kvxwp92jo074yezfl3lmh,1920,1072,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,C
+C0122,clb0lbwzcdp0w086ueee52jok,720,576,instrument,polyp snare; tube+finding,Instrument,polyp,colonoscopy,True,True,True,A
+C0123,clbnxtoewbl1i074c3dt6fo43,633,532,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0124,cla820gmrs66z071ubq3f9zbr,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,A+C
+C0125,clb0kvxvr914g074yc9ud1o38,720,576,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,True,B
+C0126,cl8k2u1q01ecb08326p3166dn,568,352,polyp,polyp,Polyps,polyp,colonoscopy,False,False,False,A
+C0127,clbnxtonoarux07551limfbl9,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,A+B
+C0128,clbnxtof2blca074c04rudh2h,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,B+C
+C0129,cl8k2u1qr1f5v0832443d3ywg,484,530,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,B
+C0130,clb0lbwzxdpp4086u40uc7mk7,768,576,instrument,tube,Instrument,,colonoscopy,True,True,False,A
+C0131,clbnxtoeobkmi074chp947hvc,635,547,normal,no-landmark,Normal,,unknown,False,False,False,A+B
+C0132,cla820glss4vv071u4yuq7en0,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,B
+C0133,cl8k2u1re1g0r0832hlb58kjw,571,531,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,A+C
+C0134,clb0lbwzsdpjk086u7mzo6gnv,720,576,instrument,metal clip; tube+finding,Instrument,polyp,colonoscopy,True,True,True,B
+C0135,cla820gmxs6er071u0hwnc0u1,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,A+C
+C0136,cla820gm4s59z071uc73c9xe5,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,C
+C0137,clb0kvxwe922o074ygw0sebkl,1280,1024,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,C
+C0138,clb0kvxwk92bs074y6u0c5qh3,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,C
+C0139,cla820gl9s42r071uerl988wi,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,A
+C0140,clbnxtogfbngu074cb2sodlmm,633,532,normal,no-landmark,Normal,,unknown,False,False,False,B+C
+C0141,clb0lbwy7dnqs086u189zh2kz,633,532,instrument,biopsy forceps,Instrument,,colonoscopy,True,True,True,A+C
+C0142,clbnxtowz6uxy079o58dz3eik,633,531,normal,no-landmark,Normal,,unknown,False,False,False,B
+C0143,clb0lbwzhdp64086u6vsn16di,768,576,instrument,metal clip,Instrument,,colonoscopy,True,False,False,A+B
+C0144,cla820gmms60f071ug0ffbpq6,1350,1080,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,False,C
+C0145,clb0lbwzidp7c086u77jyb2a7,1920,1072,instrument,metal clip,Instrument,,colonoscopy,True,True,True,A+B
+C0146,cl8k2u1s51gu708320h7regdq,561,529,polyp,polyp,Polyps,polyp,colonoscopy,False,True,False,A+B
+C0147,clb0kvxwk92b8074ybz7x31eg,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,B+C
+C0148,clbnxtoepbkoy074c7bpg4xgx,633,530,normal,no-landmark,Normal,,unknown,False,False,False,A
+C0149,cla820glps4t3071u3cfnegcf,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A
+C0150,cla820gl8s40n071ua3uphnl3,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,A+B
+C0151,clbnxtowe6tve079o3o5b439y,633,531,normal,no-landmark,Normal,,unknown,False,False,False,A+C
+C0152,clb0lbwzbdoz4086ucmxa563i,768,576,instrument,metal clip; tube+finding,Instrument,polyp,colonoscopy,True,False,True,C
+C0153,clb0lbwyadnx4086u7i6da7zp,1349,1079,instrument,instrument,Instrument,,colonoscopy,False,False,False,A+B
+C0154,cla820gmis5sj071ufgntbsg4,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A
+C0155,clb0kvxwq92l8074y75pl9j4s,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,B
+C0156,cla820gl2s3rb071u76w10eu7,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,B+C
+C0157,clb0kvxwj92a4074yfj2deq0u,1280,1024,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,True,B
+C0158,clb0kvxwn92gg074y1p6u1g6u,1920,1072,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,B+C
+C0159,cl8k2u1pz1eaf083297p0e991,626,547,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,C
+C0160,cl8k2u1q51ein083295lrdgsf,619,529,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,C
+C0161,clb0kvxwq92lw074yehu3bofl,1920,1072,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,C
+C0162,clb0kvxwo92ik074y2g4365ru,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,A+C
+C0163,clb0kvxwo92iw074y7wqt4ybk,1920,1072,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,A+B
+C0164,clb0kvxwh926c074y5bj70ura,720,576,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,A+B
+C0165,clb0lbx1odqr0086ufsi2e023,1280,1024,instrument,metal clip,Instrument,,colonoscopy,True,False,False,A
+C0167,clbnxtoeubkxq074c60ks6hmj,633,532,normal,no-landmark,Normal,,unknown,False,False,False,A+C
+C0168,clb0lbx03dpy4086uh8di5jc5,720,576,instrument,tube,Instrument,,colonoscopy,True,True,True,C
+C0169,cla820glgs4fn071u5ifkd24r,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,B
+C0170,cl8k2u1qt1f7r08323i9bfggi,421,547,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,C
+C0171,clb0kvxwo92hs074y8p8h4lm3,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,False,A+C
+C0172,clb0kvxv990bo074y3b8wb3wt,720,576,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,A
+C0173,clb0lbwzodpes086u0ry61dfh,1280,1024,instrument,metal clip; tube,Instrument,,colonoscopy,True,False,True,B+C
+C0175,clbnxtonmarsl0755feelf0e1,1280,1024,normal,no-landmark,Normal,,unknown,False,False,False,B+C
+C0176,cla820glts4y3071u46ye8u85,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A+B
+C0177,cla820gmys6gj071u6j7760jv,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,C
+C0178,clb0lbwz3doqc086ucfhearza,633,531,instrument,metal clip+finding,Instrument,polyp,colonoscopy,True,True,True,A
+C0179,clb0lbwz3doqo086u02bq462k,1349,1071,instrument,biopsy forceps,Instrument,,colonoscopy,True,False,False,A+C
+C0180,cla820gmvs6b7071u80pp5llt,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,A+B
+C0181,clb0lbwzvdpmo086u1z16ddz0,720,576,instrument,instrument,Instrument,,colonoscopy,False,False,True,A+B
+C0182,cl8k2u1rc1fxj08320z30bgrq,1348,1070,polyp,polyp,Polyps,polyp,colonoscopy,False,False,False,C
+C0183,clb0kvxwh927k074y50oqft3a,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,True,A
+C0184,clb0kvxw791r8074yf9x5a9d8,720,576,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,True,B
+C0185,clb0lbx1gdqew086ud6zo2xmk,720,576,instrument,biopsy forceps; tube,Instrument,,colonoscopy,True,False,True,B
+C0186,clb0kvxwm92f0074yg52f5i0q,1280,1024,esophagitis,barretts,Esophagitis,barretts;esophagitis,gastroscopy,False,False,False,A
+C0187,cl8k2u1q31egj08320u98dp6e,623,528,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,C
+C0188,cla820glhs4h3071udw551juj,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,C
+C0189,cl8k2u1qo1f0z083291h9hlq6,560,529,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,B
+C0190,clb0kvxvn90yo074yatjl43ll,1280,1024,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,A+B
+C0191,cla820gmys6fb071u2ebz8kde,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,C
+C0192,clb0kvxvq912w074y22af1sjs,1920,1072,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,True,True,B
+C0193,cla820glns4pr071u1pnkdizs,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,C
+C0194,cl8k2u1rf1g2b083297ljea2g,577,506,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,A
+C0195,cl8k2u1rs1gmb0832108m8jio,581,528,polyp,polyp,Polyps,polyp,colonoscopy,False,True,True,B+C
+C0196,clb0lbwzedp38086u1e7c9372,720,576,instrument,biopsy forceps; metal clip,Instrument,,colonoscopy,True,False,True,A+B
+C0197,cl8k2u1pu1e3f0832bvfz308g,1220,1011,polyp,polyp,Polyps,polyp,colonoscopy,False,False,False,B+C
+C0198,cla820glps4sn071u8jz47vj9,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,True,C
+C0199,clb0kvxwp92js074y1qy8d1uk,1280,1024,esophagitis,short-segment barretts,Esophagitis,short-segment barretts;esophagitis,gastroscopy,False,False,True,A+C
+C0200,cla820gn8s6oj071u2rjydjgb,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,B
+C0202,clb0lbwzjdp8k086ub14gh9l4,768,576,instrument,biopsy forceps; tube+finding,Instrument,polyp,colonoscopy,True,False,True,A
+C0203,clb0kvxv5903c074ydb2afxqh,720,576,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,A+C
+C0204,cl8k2u1s61gw308324ef60r2t,541,528,polyp,polyp,Polyps,polyp,colonoscopy,False,False,True,C
+C0205,cla820gmhs5rb071u542the9d,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,False,True,A+B
+C0206,cla820glgs4fb071ufpu576g9,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis,colonoscopy,False,True,False,C
+C0207,clb0lbwzpdpg0086uhd7d4n86,1280,1024,instrument,metal clip+finding,Instrument,ulcerative_colitis,colonoscopy,True,False,True,B
+C0208,clb0kvxwf924w074yg7327g9c,1280,1024,esophagitis,esophagitis,Esophagitis,esophagitis,gastroscopy,False,False,False,A+B
+C0209,cla820gmqs65b071u8uo82ra7,720,576,ulcerative_colitis,ulcerative_colitis,Ulcerative Colitis,ulcerative_colitis;polyp,colonoscopy,False,True,True,B
+C0210,clbnxtowq6ubq079o0uqrcre3,720,576,normal,no-landmark,Normal,,unknown,False,,,A+C
+C0211,clbnxtof8blp6074c2e2a9e26,720,576,normal,no-landmark,Normal,,unknown,False,,,B+C
+C0212,clbnxtog0bmma074c8dhmfykr,633,532,normal,no-landmark,Normal,,unknown,False,,,A+B
+C0213,clbnxtow76tf6079o40j6gldj,635,547,normal,no-landmark,Normal,,unknown,False,,,B
+C0214,clbnxtoetbkwm074c8eo3c3q4,635,548,normal,no-landmark,Normal,,unknown,False,,,C
+C0215,clbnxtofcblwu074c5iky0azt,633,532,normal,no-landmark,Normal,,unknown,False,,,A+C
+C0216,clbnxtowb6to6079of0gjemac,635,548,normal,no-landmark,Normal,,unknown,False,,,A
+C0217,clbnxtowz6uz6079ohxmcgv9e,720,576,normal,no-landmark,Normal,,unknown,False,,,A
+C0218,clbnxtox16v2y079og9bearq7,720,576,normal,no-landmark,Normal,,unknown,False,,,A+C
+C0219,clbnxtowd6tsq079odfujhlq4,584,532,normal,no-landmark,Normal,,unknown,False,,,A+C
+C0220,clbnxtontas5507550f5c9ljv,720,576,normal,no-landmark,Normal,,unknown,False,,,C

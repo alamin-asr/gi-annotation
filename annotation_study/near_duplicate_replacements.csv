@@ -1,0 +1,12 @@
+removed_case,removed_img_id,same_scene_as,reason,replacement_case,replacement_img_id,readers
+C0087,clbnxtog0bmmm074c0e9hdlp3,C0142,"same scene, dHash+colour rule",C0210,clbnxtowq6ubq079o0uqrcre3,A+C
+C0093,clbnxtofubmaq074c4eo6367c,C0142,"same scene, dHash+colour rule",C0211,clbnxtof8blp6074c2e2a9e26,B+C
+C0112,clbnxtowe6tv2079ogzh2dn49,C0142,"same scene, dHash+colour rule",C0212,clbnxtog0bmma074c8dhmfykr,A+B
+C0115,clbnxton8ar650755fdi39rms,C0142,"same scene, dHash+colour rule",C0213,clbnxtow76tf6079o40j6gldj,B
+C0174,clbnxtox46va6079oel06czh7,C0142,"same scene, dHash+colour rule",C0214,clbnxtoetbkwm074c8eo3c3q4,C
+C0077,clbnxtoezbl8e074c5jekf49k,C0032,"same scene, dHash+colour rule",C0215,clbnxtofcblwu074c5iky0azt,A+C
+C0099,clbnxtoxj6vw6079o0pj55y6s,C0032,"same scene, dHash+colour rule",C0216,clbnxtowb6to6079of0gjemac,A
+C0103,clbnxtofcblwq074chohaatxj,C0032,"same scene, dHash+colour rule",C0217,clbnxtowz6uz6079ohxmcgv9e,A
+C0201,clbnxtofebm26074c52aybne4,C0034,"same scene, dHash+colour rule",C0218,clbnxtox16v2y079og9bearq7,A+C
+C0166,clbnxtow86tim079o7dowf3aq,C0067,"same frame 1 s apart (00:09:20 vs 00:09:21), visual check",C0219,clbnxtowd6tsq079odfujhlq4,A+C
+C0008,clbnxtox76vhm079oarf594lu,C0142,"same scene 3 s apart (00:07:33 vs 00:07:36), visual check",C0220,clbnxtontas5507550f5c9ljv,C
