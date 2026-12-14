@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GI annotation – send my saved work</title>
+<style>
+  body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:16px;background:#f6f7f9;color:#1b1f24;line-height:1.45}
+  h1{font-size:20px;margin:0 0 6px}
+  .card{background:#fff;border:1px solid #d9dde3;border-radius:10px;padding:14px;margin:14px 0}
+  button{font-size:16px;padding:12px 14px;margin:6px 6px 6px 0;border-radius:8px;border:1px solid #1f4e8c;background:#1f4e8c;color:#fff;width:100%;max-width:360px}
+  button.alt{background:#fff;color:#1f4e8c}
+  button.done{background:#2e7d32;border-color:#2e7d32}
+  textarea{width:100%;height:110px;font-size:12px;font-family:monospace;box-sizing:border-box}
+  .muted{color:#5b6470;font-size:14px}
+  .warn{background:#fff4e5;border-color:#f0b35b}
+  ol{padding-left:20px}
+</style>
+</head>
+<body>
+<h1>Send your saved annotations</h1>
+<p class="muted">This page reads the annotations saved in <b>this same browser</b> and lets you send them as text. Nothing is deleted.</p>
+
+<div class="card warn">
+  <b>Please open this page in the same app you used for annotating</b> (for example, from the same Facebook or Messenger chat). Do not clear the app's cache until the research team confirms they received everything.
+</div>
+
+<div id="out"></div>
+
+<script>
+(function(){
+  const PART_CHARS = 15000;            // safe size for one Messenger / WhatsApp message
+  const out = document.getElementById("out");
+  const keys = [];
+  try {
+    for (let k = 0; k < localStorage.length; k++) {
+      const key = localStorage.key(k);
+      if (key && key.indexOf("gi_ann_v") === 0 && !/_last$/.test(key)) keys.push(key);
+    }
+  } catch (e) {
+    out.innerHTML = '<div class="card warn">This browser does not allow reading saved data here (' + e.name + ').</div>';
+    return;
+  }
+  if (!keys.length) {
+    out.innerHTML = '<div class="card warn"><b>No saved annotations were found in this browser.</b><br>' +
+      'Please open this link from the same app (Facebook / Messenger / Chrome) that you used for annotating.</div>';
+    return;
+  }
+
+  function toLines(store){
+    return Object.values(store)
+      .filter(r => r && typeof r === "object")
+      .sort((a, b) => String(a.saved_at || "").localeCompare(String(b.saved_at || "")))
+      .map(s => JSON.stringify(Object.assign({}, s, {
+        bbox: s.box && s.w ? [Math.round(s.box[0]*s.w), Math.round(s.box[1]*s.h), Math.round(s.box[2]*s.w), Math.round(s.box[3]*s.h)] : null,
+        exported_by: "rescue.html"
+      })));
+  }
+  function chunk(lines){
+    const parts = []; let cur = [];
+    lines.forEach(l => {
+      if (cur.length && (cur.join("\n").length + l.length + 1) > PART_CHARS) { parts.push(cur); cur = []; }
+      cur.push(l);
+    });
+    if (cur.length) parts.push(cur);
+    return parts.map(p => p.join("\n") + "\n");
+  }
+  function copyText(text, btn, ta){
+    const ok = () => { btn.classList.add("done"); btn.textContent = btn.dataset.label + " ✓ copied – now paste & send"; };
+    const manual = () => { ta.focus(); ta.select(); try { if (document.execCommand("copy")) return ok(); } catch(e){}
+      btn.textContent = "Could not copy automatically: long-press the box below, Select all, Copy"; };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(ok, manual); else manual();
+  }
+
+  keys.forEach(key => {
+    let store = {};
+    try { store = JSON.parse(localStorage.getItem(key) || "{}"); } catch(e) {}
+    const lines = toLines(store);
+    if (!lines.length) return;
+    const first = JSON.parse(lines[0]);
+    const all = lines.join("\n") + "\n";
+    const parts = chunk(lines);
+    const fname = "annotations_" + (first.doctor_id || "X") + "_" + String(first.doctor_name || "doctor").toLowerCase().replace(/[^a-z0-9]+/g, "_") + ".jsonl";
+
+    const card = document.createElement("div"); card.className = "card";
+    card.innerHTML = '<b>' + (first.doctor_name || "Doctor") + '</b> – Set ' + (first.doctor_id || "?") +
+      ': <b>' + lines.length + ' images</b> saved.<p class="muted">Option 1 is easiest. If it does not work, use Option 2.</p>';
+
+    // Option 1: share as a file / text through the phone's share sheet
+    const b1 = document.createElement("button"); b1.textContent = "Option 1: Share / send";
+    b1.onclick = async () => {
+      try {
+        const file = new File([all], fname, {type: "text/plain"});
+        if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], title: fname}); return; }
+        if (navigator.share) { await navigator.share({title: fname, text: all}); return; }
+      } catch (e) { if (e && e.name === "AbortError") return; }
+      // last try: normal download
+      try { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([all], {type: "text/plain"}));
+            a.download = fname; document.body.appendChild(a); a.click(); a.remove(); } catch(e) {}
+      b1.textContent = "Sharing is blocked in this browser – please use Option 2";
+    };
+    card.appendChild(b1);
+
+    // Option 2: copy in parts and paste into a message
+    const p2 = document.createElement("p");
+    p2.innerHTML = '<b>Option 2: copy and paste</b><br><span class="muted">Tap a button, then paste it as a message to the research team (Messenger or WhatsApp). Send <b>all ' +
+      parts.length + ' parts</b>, in order.</span>';
+    card.appendChild(p2);
+    parts.forEach((txt, n) => {
+      const ta = document.createElement("textarea"); ta.readOnly = true; ta.value = txt;
+      const b = document.createElement("button"); b.className = "alt";
+      b.dataset.label = "Copy part " + (n+1) + " of " + parts.length;
+      b.textContent = b.dataset.label;
+      b.onclick = () => copyText(txt, b, ta);
+      card.appendChild(b); card.appendChild(ta);
+    });
+    out.appendChild(card);
+  });
+})();
+</script>
+</body>
+</html>
